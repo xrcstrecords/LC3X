@@ -1,0 +1,50 @@
+{
+  "_comment": "Hand-written from docs/PROTOCOL.md. Used by the test suite. Hex bytes, space separated.",
+  "handshake": [
+    "9F 0C 7F",
+    "B6 1E 02",
+    "B6 45 7F",
+    "B6 48 7F",
+    "F0 00 20 29 02 16 04 35 02 F7",
+    "F0 00 20 29 02 16 04 0D 62 F7",
+    "F0 00 20 29 02 16 04 0E 62 F7",
+    "F0 00 20 29 02 16 04 0F 62 F7",
+    "F0 00 20 29 02 16 04 10 62 F7",
+    "F0 00 20 29 02 16 04 11 62 F7",
+    "F0 00 20 29 02 16 04 12 62 F7",
+    "F0 00 20 29 02 16 04 13 62 F7",
+    "F0 00 20 29 02 16 04 14 62 F7",
+    "F0 00 20 29 02 16 04 15 62 F7",
+    "F0 00 20 29 02 16 04 16 62 F7",
+    "F0 00 20 29 02 16 04 17 62 F7",
+    "F0 00 20 29 02 16 04 18 62 F7",
+    "F0 00 20 29 02 16 04 19 62 F7",
+    "F0 00 20 29 02 16 04 1A 62 F7",
+    "F0 00 20 29 02 16 04 1B 62 F7",
+    "F0 00 20 29 02 16 04 1C 62 F7"
+  ],
+  "disconnect": ["9F 0C 00"],
+  "inputs": {
+    "encoder_1_plus_1": "BF 4D 41",
+    "encoder_9_minus_2": "BF 55 3E",
+    "encoder_16_plus_8": "BF 5C 48",
+    "button_1_press": "B0 25 7F",
+    "button_1_release": "B0 25 00",
+    "track_left": "B0 67 7F",
+    "track_right": "B0 66 7F",
+    "page_up": "B0 6A 7F",
+    "page_down": "B0 6B 7F",
+    "function": "B0 42 7F",
+    "shift_down": "B6 3F 7F",
+    "shift_up": "B6 3F 00",
+    "mode_daw_mixer": "B6 1E 01",
+    "mode_custom_1": "B6 1E 06",
+    "daw_mode_left": "F0 00 20 29 02 16 02 00 F7"
+  },
+  "outputs": {
+    "repair_daw_mixer": "B6 1E 02",
+    "encoder_1_led_rgb_example": "F0 00 20 29 02 16 01 53 0D 7F 00 00 F7",
+    "button_1_led_white": "B0 25 03",
+    "stationary_text_last_field": "F0 00 20 29 02 16 06 35 42 48 69 F7"
+  }
+}
