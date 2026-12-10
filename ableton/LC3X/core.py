@@ -47,6 +47,8 @@ LOGO_HOLD_S = 2.0       # logo held this long: the glyph test
 ABS_CENTRE = 64         # an absolute encoder is kept here, and read as relative
 ABS_MAX_STEP = 8        # steps at most per absolute message (as the relative rows)
 LOG_UNKNOWN_MAX = 300   # unknown MIDI messages logged per session
+RETRY_S = 2.0           # handshake re-sent this often until the LC3 answers
+RETRY_MAX = 15          # ... at most this many times (30 s)
 
 # Character VU: two rows of 8, one character per track, top row first.
 # Each row is the full width: '|' cells, 8 tracks, 17 characters. The font is
@@ -171,6 +173,9 @@ class Core(object):
         self._clip_until = {}       # track -> time the clip mark ends
         self._highlight = None
         self._unknown = 0
+        self._heard = False        # any MIDI from the LC3 since start-up
+        self._retries = 0
+        self._next_retry = 0.0
         self.now = 0.0
 
     # ---------- lifecycle ----------
@@ -179,6 +184,7 @@ class Core(object):
         self.now = now
         for msg in P.handshake():
             self._raw_send(msg)
+        self._next_retry = now + RETRY_S
         self.out.forget()
         self.refresh(now)
 
@@ -195,6 +201,9 @@ class Core(object):
 
     def midi(self, msg, now):
         self.now = now
+        if not self._heard:
+            self._heard = True
+            self.log('LC3 answered')
         ev = P.parse(msg)
         if ev is None:
             if self._unknown < LOG_UNKNOWN_MAX:
@@ -228,6 +237,14 @@ class Core(object):
 
     def tick(self, now):
         self.now = now
+        # Live can create the script before the output port is open (seen on
+        # Windows): the first handshake is then lost. Re-send it until the LC3
+        # sends anything.
+        if (not self._heard and self._retries < RETRY_MAX
+                and now >= self._next_retry):
+            self._retries += 1
+            self.log('no answer from the LC3: handshake re-sent (%d)' % self._retries)
+            self.connect(now)
         if self.popup and now >= self.popup[1]:
             self.popup = None
         if (self._logo_down is not None and not self._logo_held

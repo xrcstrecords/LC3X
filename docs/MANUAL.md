@@ -167,7 +167,7 @@ Pop-ups after a button or navigation press last about 1.5 s. Encoder pop-ups are
 
 | Problem | Fix |
 |---|---|
-| Nothing reacts | Use the **DAW** port for both Input and Output. Make sure no other Control Surface slot (such as the stock Launch_Control_3) uses it. |
+| Nothing reacts | Use the **DAW** port for both Input and Output (Windows: `LC3 1 MIDI (Port 2)`). Make sure no other Control Surface slot (such as the stock Launch_Control_3, which Live may add by itself) uses it. |
 | LC3X is not listed | The folder must be named `LC3X` and sit directly in `Remote Scripts`. Restart Live. |
 | The controller shows its own pages | Press Function, or set the Control Surface slot to None and back to LC3X: the script puts the controller back into DAW mode. |
 | Something else | Look for lines starting with `LC3X:` in Live's `Log.txt` (paths in the README). |

@@ -116,6 +116,21 @@ class ModeRepairTest(unittest.TestCase):
         self.assertEqual(r.send('B6 1E 02'), [(0xB6, 0x45, 0x7F), (0xB6, 0x48, 0x7F)])
         self.assertEqual(r.send('B6 1E 02'), [])
 
+    def test_handshake_retried_until_lc3_answers(self):
+        r = Rig()
+        hs = [hx(m) for m in FIX['handshake']]
+        self.assertNotEqual(r.tick(0.5)[:len(hs)], hs)
+        self.assertEqual(r.tick(2.0)[:len(hs)], hs)
+        r.send('B6 1E 02')
+        for _ in range(5):
+            self.assertNotEqual(r.tick(2.0)[:len(hs)], hs)
+
+    def test_handshake_retry_stops_after_max(self):
+        r = Rig()
+        hs = [hx(m) for m in FIX['handshake']]
+        n = sum(r.tick(2.0)[:len(hs)] == hs for _ in range(40))
+        self.assertEqual(n, 15)
+
     def test_layout_switch_before_relative_rows(self):
         hs = P.handshake()
         self.assertLess(hs.index((0xB6, 0x1E, 0x02)), hs.index((0xB6, 0x45, 0x7F)))
@@ -279,6 +294,7 @@ class MixerTest(unittest.TestCase):
 
     def test_changes_only(self):
         r = Rig()
+        r.core._heard = True    # the LC3 has answered: no handshake retries
         r.tick(1)
         self.assertEqual(r.tick(1), [])
 

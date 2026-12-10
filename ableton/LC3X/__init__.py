@@ -4,7 +4,7 @@ Clean-room: written from Novation's public programmer's reference and from
 MIDI observed on the hardware. Contains no code from Ableton's scripts.
 """
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 
 
 def create_instance(c_instance):

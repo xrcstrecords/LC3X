@@ -31,8 +31,8 @@ Every knob works in relative mode, so values never jump. The OLED shows what eac
 4. Start Live and open **Settings → Link, Tempo & MIDI** (on Windows: **Options → Preferences → Link, Tempo & MIDI**).
 5. In a free Control Surface slot:
    - choose **LC3X**;
-   - set **Input** and **Output** to the Launch Control 3 **DAW** port, not the plain MIDI port.
-6. If another slot uses the stock **Launch_Control_3** surface, set that slot to **None**. Only one script can use the DAW port.
+   - set **Input** and **Output** to the Launch Control 3 **DAW** port, not the plain MIDI port. On macOS it is named `LC3 DAW`; on Windows it is the second port, `LC3 1 MIDI (Port 2)`, not `LC3 1 MIDI`.
+6. If another slot uses the stock **Launch_Control_3** surface (Live may add it by itself when it detects the controller), set that slot to **None**. Only one script can use the DAW port. Once LC3X holds the DAW port, Live no longer adds the stock script at start-up.
 
 ### By hand
 
